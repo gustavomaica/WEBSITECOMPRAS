@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ContábilCalc | Plataforma de Calculadoras Contábeis</title>
+    <meta
+      name="description"
+      content="Plataforma para transformar planilhas em calculadoras online para gestão empresarial e escritórios contábeis."
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="hero" id="topo">
+      <nav class="nav container">
+        <a href="#topo" class="brand">ContábilCalc</a>
+        <button class="mobile-menu" id="mobile-menu" aria-label="Abrir menu">☰</button>
+        <ul class="nav-links" id="nav-links">
+          <li><a href="#calculadoras">Calculadoras</a></li>
+          <li><a href="#planos">Planos</a></li>
+          <li><a href="#envio">Enviar planilha</a></li>
+          <li><a href="#intranet">Intranet MVP</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+      </nav>
+
+      <div class="container hero-content">
+        <p class="tag">Gestão empresarial + escritório contábil</p>
+        <h1>Calculadoras contábeis prontas para usar e vender</h1>
+        <p class="subtitle">
+          Publique suas regras de planilha como calculadoras online, venda acesso diário de baixo
+          custo e converta usuários em clientes do seu escritório.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#calculadoras">Usar calculadoras agora</a>
+          <a class="btn btn-secondary" href="#intranet">Conhecer intranet MVP</a>
+        </div>
+        <div class="hero-highlights">
+          <span>✅ Sem backend obrigatório nesta fase</span>
+          <span>✅ Funciona localmente no navegador</span>
+          <span>✅ Estrutura pronta para escalar</span>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section id="calculadoras" class="section container">
+        <div class="section-head">
+          <h2>Calculadoras online</h2>
+          <p>
+            Abaixo estão calculadoras já funcionais para iniciar sua oferta. Depois, basta enviar
+            novas planilhas para adicionarmos cálculos específicos.
+          </p>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="Tipos de calculadoras">
+          <button class="tab active" data-tab="simples">Simples Nacional</button>
+          <button class="tab" data-tab="prolabore">Pró-labore x Distribuição</button>
+          <button class="tab" data-tab="equilibrio">Ponto de Equilíbrio</button>
+          <button class="tab" data-tab="margem">Margem de Contribuição</button>
+        </div>
+
+        <div class="calculator-panels">
+          <article class="panel active" id="simples">
+            <h3>Simples Nacional (estimativa mensal)</h3>
+            <div class="form-grid">
+              <label>Receita bruta mensal (R$)
+                <input id="simplesReceita" type="number" min="0" step="0.01" />
+              </label>
+              <label>Anexo
+                <select id="simplesAnexo">
+                  <option value="1">Anexo I - Comércio</option>
+                  <option value="3">Anexo III - Serviços</option>
+                  <option value="5">Anexo V - Serviços</option>
+                </select>
+              </label>
+            </div>
+            <button class="btn btn-primary" data-action="calc-simples">Calcular</button>
+            <div class="result" id="simplesResult">Preencha os campos para calcular.</div>
+          </article>
+
+          <article class="panel" id="prolabore">
+            <h3>Pró-labore x Distribuição de lucros</h3>
+            <div class="form-grid">
+              <label>Lucro mensal (R$)
+                <input id="plLucro" type="number" min="0" step="0.01" />
+              </label>
+              <label>Pró-labore desejado (R$)
+                <input id="plProlabore" type="number" min="0" step="0.01" />
+              </label>
+              <label>Alíquota INSS sobre pró-labore (%)
+                <input id="plInss" type="number" min="0" max="100" step="0.01" value="11" />
+              </label>
+            </div>
+            <button class="btn btn-primary" data-action="calc-prolabore">Calcular</button>
+            <div class="result" id="prolaboreResult">Preencha os campos para calcular.</div>
+          </article>
+
+          <article class="panel" id="equilibrio">
+            <h3>Ponto de equilíbrio</h3>
+            <div class="form-grid">
+              <label>Custos fixos mensais (R$)
+                <input id="peFixos" type="number" min="0" step="0.01" />
+              </label>
+              <label>Preço médio de venda (R$)
+                <input id="pePreco" type="number" min="0" step="0.01" />
+              </label>
+              <label>Custo variável unitário (R$)
+                <input id="peVariavel" type="number" min="0" step="0.01" />
+              </label>
+            </div>
+            <button class="btn btn-primary" data-action="calc-equilibrio">Calcular</button>
+            <div class="result" id="equilibrioResult">Preencha os campos para calcular.</div>
+          </article>
+
+          <article class="panel" id="margem">
+            <h3>Margem de contribuição</h3>
+            <div class="form-grid">
+              <label>Faturamento (R$)
+                <input id="mcFaturamento" type="number" min="0" step="0.01" />
+              </label>
+              <label>Custos variáveis totais (R$)
+                <input id="mcVariaveis" type="number" min="0" step="0.01" />
+              </label>
+            </div>
+            <button class="btn btn-primary" data-action="calc-margem">Calcular</button>
+            <div class="result" id="margemResult">Preencha os campos para calcular.</div>
+          </article>
+        </div>
+      </section>
+
+      <section id="planos" class="section section-alt">
+        <div class="container">
+          <div class="section-head">
+            <h2>Planos e monetização</h2>
+            <p>Modelo de entrada barato para gerar volume e conversão para serviços recorrentes.</p>
+          </div>
+          <div class="card-grid cards-3">
+            <article class="card">
+              <p class="badge">Acesso diário</p>
+              <h3>R$ 4,90 / dia</h3>
+              <ul>
+                <li>Uso de todas as calculadoras</li>
+                <li>Sem fidelidade</li>
+                <li>Ideal para captação</li>
+              </ul>
+              <button class="btn btn-primary" data-action="assinar" data-plan="diario">Assinar</button>
+            </article>
+            <article class="card featured">
+              <p class="badge">Plano mensal</p>
+              <h3>R$ 49,90 / mês</h3>
+              <ul>
+                <li>Uso ilimitado</li>
+                <li>Suporte prioritário</li>
+                <li>Desconto em serviços contábeis</li>
+              </ul>
+              <button class="btn btn-primary" data-action="assinar" data-plan="mensal">Assinar</button>
+            </article>
+            <article class="card">
+              <p class="badge">Plano escritório</p>
+              <h3>R$ 199,90 / mês</h3>
+              <ul>
+                <li>Equipe com múltiplos usuários</li>
+                <li>Painel de tarefas básico</li>
+                <li>Prioridade em novas calculadoras</li>
+              </ul>
+              <button class="btn btn-primary" data-action="assinar" data-plan="escritorio">Assinar</button>
+            </article>
+          </div>
+          <p class="muted" id="assinaturaStatus">Nenhum plano selecionado.</p>
+        </div>
+      </section>
+
+      <section id="envio" class="section container">
+        <div class="section-head">
+          <h2>Enviar planilhas para novas calculadoras</h2>
+          <p>
+            Nesta fase local, os envios ficam salvos no navegador para você testar o fluxo.
+            Depois, conectamos com backend e armazenamento real.
+          </p>
+        </div>
+
+        <form id="uploadForm" class="upload-box">
+          <div class="form-grid">
+            <label>Nome da calculadora
+              <input id="uplNome" required type="text" placeholder="Ex.: Simulador de DAS" />
+            </label>
+            <label>Categoria
+              <input id="uplCategoria" required type="text" placeholder="Fiscal, Folha, Financeiro..." />
+            </label>
+          </div>
+          <label>Descrição da regra
+            <textarea id="uplDescricao" rows="4" placeholder="Explique as regras de cálculo"></textarea>
+          </label>
+          <label>Arquivo da planilha (somente referência local)
+            <input id="uplArquivo" type="file" />
+          </label>
+          <button class="btn btn-secondary" type="submit">Salvar solicitação</button>
+        </form>
+
+        <div class="saved-list">
+          <h3>Solicitações salvas</h3>
+          <ul id="uploadList"></ul>
+        </div>
+      </section>
+
+      <section id="intranet" class="section section-alt">
+        <div class="container">
+          <div class="section-head">
+            <h2>Intranet MVP (simulação local)</h2>
+            <p>
+              Protótipo funcional para visualizar como será a jornada futura de clientes e equipe.
+            </p>
+          </div>
+
+          <div class="intranet-grid">
+            <article class="card">
+              <h3>Portal do cliente</h3>
+              <form id="clienteForm" class="stacked">
+                <label>Cliente
+                  <input id="cliNome" required type="text" placeholder="Empresa XPTO" />
+                </label>
+                <label>Solicitação
+                  <input id="cliSolicitacao" required type="text" placeholder="Enviar folha de pagamento" />
+                </label>
+                <label>Prioridade
+                  <select id="cliPrioridade">
+                    <option>Baixa</option>
+                    <option selected>Média</option>
+                    <option>Alta</option>
+                  </select>
+                </label>
+                <button class="btn btn-primary" type="submit">Abrir solicitação</button>
+              </form>
+            </article>
+
+            <article class="card">
+              <h3>Painel da equipe</h3>
+              <p class="muted">As solicitações viram tarefas para os funcionários.</p>
+              <ul id="taskList" class="task-list"></ul>
+              <button class="btn btn-secondary" id="clearTasks" type="button">Limpar tarefas</button>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="contato" class="section container">
+        <div class="section-head">
+          <h2>Próximos passos</h2>
+          <p>
+            Quando você me enviar suas planilhas, eu adiciono cada cálculo ao bloco de
+            calculadoras já pronto neste site.
+          </p>
+        </div>
+        <div class="card">
+          <p>
+            <strong>Rodar localmente:</strong> abra esta pasta e execute
+            <code>python -m http.server 4173</code>, depois acesse
+            <code>http://localhost:4173</code>.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-row">
+        <p>© <span id="year"></span> ContábilCalc.</p>
+        <a href="#topo">Voltar ao topo ↑</a>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
